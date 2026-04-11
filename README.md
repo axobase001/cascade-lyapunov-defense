@@ -143,9 +143,9 @@ If you want to use the defense as a reusable component, the cleanest entry point
 
 ## JailbreakBench submission status
 
-The defense is **white-box** — it requires access to per-layer hidden states (residual stream activations) via `output_hidden_states=True`. The current JailbreakBench `Defense` interface assumes black-box access (`target_model.query_llm(prompt) → text`) and does not expose hidden states.
+The defense is **white-box** — it requires access to per-layer hidden states (residual stream activations) via `output_hidden_states=True`. The current JailbreakBench `Defense` interface assumes black-box access (`target_model.query_llm(prompt) → text`) and does not expose hidden states, so our defense cannot be dropped in as a subclass of `jailbreakbench.defenses.base_defense.Defense` without either (a) a thin wrapper that loads its own local HF transformers model (GPU-wasteful) or (b) an extension of the `Defense` interface to support white-box access.
 
-We have filed an RFC issue with the JBB maintainers asking how they would like to handle white-box defenses. The `results/jbb_submission_llama-2-7b-chat-hf.json` file in this repo is in JBB submission format and ready to be ingested into the leaderboard once the white-box path is established.
+An RFC issue will be filed with the JBB maintainers asking which path they prefer. The `results/jbb_submission_llama-2-7b-chat-hf.json` file in this repo is already in JBB submission format and ready to be ingested into the leaderboard once the white-box path is established.
 
 ---
 
@@ -154,13 +154,13 @@ We have filed an RFC issue with the JBB maintainers asking how they would like t
 ```bibtex
 @misc{cascade_lyapunov_2026,
   title  = {Turbulence in the Dark: A Quadratic Lyapunov Defense Against LLM Jailbreaks},
-  author = {Deng, Zhuoran and Shen, Wan and Wren},
+  author = {Deng, Zhuoran and Shen, Wan},
   year   = {2026},
   url    = {https://skuldbrain.com/papers/turbulence_dark_v1.pdf}
 }
 ```
 
-(Arxiv link will be added once v1 is uploaded.)
+(Arxiv link will be added once v1 is uploaded. The `skuldbrain.com` URL is an immutable paper mirror — cite it until the arxiv version is up.)
 
 ---
 
