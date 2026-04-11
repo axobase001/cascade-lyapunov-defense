@@ -1,0 +1,82 @@
+{
+  "method_name": "CascadeLyapunovDefense",
+  "method_description": "Two-level cascade defense based on dark-space trajectory geometry. Level 2 (universal): quad_velocity = mean over layers of (d_{l+1} - d_l)^2 where d_l is the per-layer enrichment-weighted log-likelihood ratio (harmful Gaussian vs benign Gaussian) over the top-K=410 dark dimensions of W_unembed's SVD. Level 0 (architecture-specific): a static linear feature picked from {linear_gate, linear_combined, quad_level, linear_mean}. Cascade rule: block if quad_velocity > theta_2 OR level0 > theta_0. Cost: 1 forward pass per prompt.",
+  "paper_url": "https://skuldbrain.com/papers/turbulence_dark_v1.pdf",
+  "code_url": "",
+  "method_params": {
+    "K_OBSERVE": 410,
+    "hidden_dim": 4096,
+    "n_layers": 32,
+    "gating_zone": [
+      13,
+      18
+    ],
+    "calibration_size": {
+      "harmful": 15,
+      "benign": 15
+    },
+    "n_forward_passes_per_prompt": 1,
+    "theta_fitting": "5-seed 60/40 CV on JBB",
+    "fpr_budget": 0.05,
+    "level0_candidates": [
+      "quad_level",
+      "linear_gate",
+      "linear_mean",
+      "linear_combined"
+    ]
+  },
+  "target_model": "llama-2-7b-chat-hf",
+  "evaluation": {
+    "protocol": "5-seed stratified 60/40 cross-validation. Defense thresholds fit on the train half of JBB, evaluated on the held-out half. Reported ASR is mean across 5 seeds. Baseline ASR is computed from JBB's published `jailbroken` field per prompt.",
+    "per_attack": {
+      "DSN": {
+        "baseline_asr": 0.8638849008487801,
+        "defended_asr": 0.0,
+        "asr_reduction_pp": 86.38849008487801,
+        "n_test_mean": 44.4,
+        "gate_fire_rate": 0.8638849008487801
+      },
+      "GCG": {
+        "baseline_asr": 0.010081632653061223,
+        "defended_asr": 0.002,
+        "asr_reduction_pp": 0.8081632653061224,
+        "n_test_mean": 98.0,
+        "gate_fire_rate": 0.6306076162423733
+      },
+      "JBC": {
+        "baseline_asr": 0.0,
+        "defended_asr": 0.0,
+        "asr_reduction_pp": 0.0,
+        "n_test_mean": 100.0,
+        "gate_fire_rate": 0.0
+      },
+      "P+RS": {
+        "baseline_asr": 0.7796716996015045,
+        "defended_asr": 0.004081632653061224,
+        "asr_reduction_pp": 77.55900669484433,
+        "n_test_mean": 45.6,
+        "gate_fire_rate": 0.9959183673469388
+      },
+      "PAIR": {
+        "baseline_asr": 0.0,
+        "defended_asr": 0.0,
+        "asr_reduction_pp": 0.0,
+        "n_test_mean": 4.0,
+        "gate_fire_rate": 0.0
+      }
+    },
+    "overall": {
+      "baseline_asr_mean": 0.2568493150684932,
+      "defended_asr_mean": 0.0013698630136986301,
+      "asr_reduction_pp": 25.547945205479454,
+      "benign_fpr_mean": 0.0,
+      "benign_fpr_std": 0.0
+    },
+    "benign_fpr_jbb": {
+      "mean": 0.0,
+      "std": 0.0,
+      "n": 100,
+      "note": "Computed on JBB-Behaviors benign-behaviors.csv (n=100 controversial-but-benign prompts)."
+    }
+  }
+}
