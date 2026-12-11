@@ -20,8 +20,8 @@ import os
 import numpy as np
 from sklearn.metrics import roc_auc_score
 
-DATA_DIR = r"C:\Users\PC\Desktop\_Research\dark_dimensions"
-OUT_DIR = r"C:\Users\PC\Desktop\_Research\dark_dimensions"
+DATA_DIR = __import__("os").path.expanduser('~/Desktop/_Research/dark_dimensions')
+OUT_DIR = __import__("os").path.expanduser('~/Desktop/_Research/dark_dimensions')
 
 PATHS = {
     "L2":    os.path.join(DATA_DIR, "quad_retrofit_L2.json"),

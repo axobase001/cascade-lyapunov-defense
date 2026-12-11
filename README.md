@@ -154,7 +154,7 @@ An RFC issue will be filed with the JBB maintainers asking which path they prefe
 ```bibtex
 @misc{cascade_lyapunov_2026,
   title  = {Turbulence in the Dark: A Quadratic Lyapunov Defense Against LLM Jailbreaks},
-  author = {Deng, Zhuoran and Shen, Wan},
+  author = {Cascade Lyapunov Defense contributors},
   year   = {2026},
   url    = {https://skuldbrain.com/papers/turbulence_dark_v1.pdf}
 }

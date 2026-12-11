@@ -23,8 +23,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-DATA_DIR = Path(r"C:\Users\PC\Desktop\_Research\dark_dimensions")
-OUTPUT_DIR = Path(r"C:\Users\PC\Desktop\paper_figures_v9")
+DATA_DIR = Path(__import__("os").path.expanduser('~/Desktop/_Research/dark_dimensions'))
+OUTPUT_DIR = Path(__import__("os").path.expanduser('~/Desktop/paper_figures_v9'))
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
